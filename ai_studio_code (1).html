@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Dr. Kessar | Dental Clinic</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+   <style>
+       * {
+           font-family: 'Cairo', sans-serif;
+       }
+       
+       :root {
+           --gold: #D4AF37;
+           --gold-light: #F4E4BC;
+           --blue-deep: #0A1628;
+           --blue-royal: #1E3A5F;
+           --white: #FFFFFF;
+       }
+
+       body {
+           background: linear-gradient(135deg, #0A1628 0%, #1E3A5F 50%, #0A1628 100%);
+           min-height: 100vh;
+           overflow-x: hidden;
+           transition: direction 0.3s ease;
+       }
+
+       /* Animated Background Particles */
+       .particles {
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           pointer-events: none;
+           z-index: 0;
+       }
+
+       .particle {
+           position: absolute;
+           width: 4px;
+           height: 4px;
+           background: var(--gold);
+           border-radius: 50%;
+           animation: float 15s infinite;
+           opacity: 0.6;
+       }
+
+       @keyframes float {
+           0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+           10% { opacity: 0.6; }
+           90% { opacity: 0.6; }
+           100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+       }
+
+       /* Gold Glow Animation */
+       .gold-glow {
+           animation: goldPulse 3s ease-in-out infinite;
+       }
+
+       @keyframes goldPulse {
+           0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1); }
+           50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6), 0 0 80px rgba(212, 175, 55, 0.3); }
+       }
+
+       /* Logo Animation */
+       .logo-container {
+           animation: logoFloat 4s ease-in-out infinite;
+       }
+
+       @keyframes logoFloat {
+           0%, 100% { transform: translateY(0) scale(1); }
+           50% { transform: translateY(-10px) scale(1.02); }
+       }
+
+       .logo-ring {
+           position: absolute;
+           border: 2px solid var(--gold);
+           border-radius: 50%;
+           animation: ringExpand 3s ease-out infinite;
+       }
+
+       @keyframes ringExpand {
+           0% { width: 100%; height: 100%; opacity: 1; }
+           100% { width: 200%; height: 200%; opacity: 0; }
+       }
+
+       /* Service Cards */
+       .service-card {
+           background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+           backdrop-filter: blur(10px);
+           border: 1px solid rgba(212, 175, 55, 0.2);
+           transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+       }
+
+       .service-card:hover {
+           transform: translateY(-10px) scale(1.02);
+           border-color: var(--gold);
+           box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.25);
+       }
+
+       .service-card:hover .service-icon {
+           transform: scale(1.1) rotate(5deg);
+       }
+
+       .service-icon {
+           transition: transform 0.4s ease;
+       }
+
+       /* Text Reveal Animation */
+       .reveal-text {
+           animation: textReveal 1s ease-out forwards;
+           opacity: 0;
+           transform: translateY(30px);
+       }
+
+       @keyframes textReveal {
+           to { opacity: 1; transform: translateY(0); }
+       }
+
+       /* Gradient Text */
+       .gradient-text {
+           background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+           -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+           background-size: 200% auto;
+           animation: gradientShift 3s ease infinite;
+       }
+
+       @keyframes gradientShift {
+           0%, 100% { background-position: 0% center; }
+           50% { background-position: 100% center; }
+       }
+
+       /* Button Styles */
+       .btn-gold {
+           background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
+           position: relative;
+           overflow: hidden;
+           transition: all 0.3s ease;
+       }
+
+       .btn-gold::before {
+           content: '';
+           position: absolute;
+           top: 0;
+           left: -100%;
+           width: 100%;
+           height: 100%;
+           background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+           transition: left 0.5s;
+       }
+
+       .btn-gold:hover::before { left: 100%; }
+
+       /* Scroll Progress */
+       .scroll-progress {
+           position: fixed;
+           top: 0;
+           right: 0;
+           width: 3px;
+           height: 0%;
+           background: linear-gradient(to bottom, var(--gold), var(--gold-light));
+           z-index: 100;
+           transition: height 0.1s;
+       }
+
+       /* Custom Input Styles */
+       .custom-input {
+           background: rgba(255, 255, 255, 0.05);
+           border: 1px solid rgba(212, 175, 55, 0.3);
+           color: white;
+       }
+       .custom-input:focus {
+           outline: none;
+           border-color: var(--gold);
+           box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+       }
+       
+       /* Time Slot Button styling */
+       .time-slot {
+           transition: all 0.2s ease;
+       }
+       .time-slot:not(:disabled):hover, .time-slot.selected {
+           background: var(--gold);
+           color: #0A1628;
+           border-color: var(--gold);
+       }
+       .time-slot:disabled {
+           opacity: 0.4;
+           cursor: not-allowed;
+           background: rgba(255,0,0,0.1);
+           border-color: rgba(255,0,0,0.2);
+       }
+
+       /* Modal Overlay */
+       #bookingModal {
+           backdrop-filter: blur(8px);
+       }
+   </style>
+</head>
+<body class="text-white">
+
+   <div class="scroll-progress" id="scrollProgress"></div>
+   <div class="particles" id="particles"></div>
+
+   <!-- Navigation -->
+   <nav class="fixed top-0 w-full z-50 px-4 py-4 bg-[#0A1628]/80 backdrop-blur-md border-b border-white/10">
+       <div class="max-w-6xl mx-auto flex items-center justify-between">
+           <!-- Logo -->
+           <div class="relative logo-container flex items-center gap-3">
+               <img src="https://raw.githubusercontent.com/alaamnst-collab/Logoo/main/file_00000000fac871f7bc7f55e1b43b2440.png" 
+                    alt="Dr. Kessar Logo" 
+                    class="w-12 h-12 object-contain relative z-10 gold-glow rounded-full">
+               <span class="font-bold text-xl text-gold-400 tracking-wider">Dr. Kessar</span>
+           </div>
+           
+           <div class="flex items-center gap-4">
+               <!-- Language Switcher -->
+               <select id="langSelect" class="bg-transparent border border-gold-400 text-gold-400 text-sm rounded-lg focus:ring-gold-400 focus:border-gold-400 block p-2 outline-none cursor-pointer">
+                   <option value="en" class="bg-blue-deep text-white">English</option>
+                   <option value="ar" class="bg-blue-deep text-white">العربية</option>
+                   <option value="fr" class="bg-blue-deep text-white">Français</option>
+                   <option value="es" class="bg-blue-deep text-white">Español</option>
+                   <option value="de" class="bg-blue-deep text-white">Deutsch</option>
+                   <option value="tr" class="bg-blue-deep text-white">Türkçe</option>
+                   <option value="pt" class="bg-blue-deep text-white">Português</option>
+                   <option value="it" class="bg-blue-deep text-white">Italiano</option>
+               </select>
+
+               <!-- CTA Button -->
+               <button onclick="openBookingModal()" data-i18n="nav_book" class="btn-gold px-6 py-2 rounded-full text-sm font-bold text-blue-900 shadow-lg hidden md:block">
+                   Book Appointment
+               </button>
+           </div>
+       </div>
+   </nav>
+
+   <!-- Hero Section -->
+   <section class="min-h-screen flex items-center justify-center px-4 pt-20 relative">
+       <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+           
+           <!-- Text Content -->
+           <div class="text-center md:text-start space-y-6 rtl:md:text-right" id="heroTextContainer">
+               <div class="reveal-text" style="animation-delay: 0.2s;">
+                   <span data-i18n="hero_sub" class="text-gold-400 text-sm tracking-widest uppercase">Specialized Dental Clinic</span>
+               </div>
+               
+               <h1 class="reveal-text text-5xl md:text-7xl font-bold leading-tight" style="animation-delay: 0.4s;">
+                   <span class="gradient-text">Dr. Kessar</span>
+                   <br>
+                   <span data-i18n="hero_title" class="text-white">A smile that suits you</span>
+               </h1>
+               
+               <p data-i18n="hero_desc" class="reveal-text text-gray-300 text-lg leading-relaxed" style="animation-delay: 0.6s;">
+                   We combine deep medical expertise with modern technologies to give you a perfect smile combining health and beauty.
+               </p>
+               
+               <div class="reveal-text flex flex-wrap gap-4 justify-center md:justify-start" style="animation-delay: 0.8s;">
+                   <button onclick="openBookingModal()" class="btn-gold px-8 py-4 rounded-full font-bold text-blue-900 shadow-2xl flex items-center gap-2">
+                       <span data-i18n="hero_btn1">Free Consultation</span>
+                   </button>
+                   <button data-i18n="hero_btn2" class="px-8 py-4 rounded-full border-2 border-gold-400 text-gold-400 font-bold hover:bg-gold-400/10 transition">
+                       Our Services
+                   </button>
+               </div>
+           </div>
+
+           <!-- Hero Image -->
+           <div class="reveal-text relative" style="animation-delay: 0.6s;">
+               <div class="image-frame rounded-3xl overflow-hidden gold-glow">
+                   <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-40-57-539.jpg?raw=true" 
+                        alt="Dr. Kessar" 
+                        class="w-full h-96 object-cover">
+               </div>
+               <div class="absolute -bottom-6 ltr:-left-6 rtl:-right-6 bg-gradient-to-br from-gold-400 to-yellow-600 p-4 rounded-2xl shadow-2xl z-10 transition-all">
+                   <div class="text-blue-900 text-center">
+                       <div class="text-3xl font-bold">15+</div>
+                       <div data-i18n="exp_years" class="text-xs font-semibold">Years Experience</div>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+   <!-- Welcome Section -->
+   <section class="py-20 px-4 relative">
+       <div class="max-w-4xl mx-auto text-center">
+           <div class="mb-8" style="mask-image: radial-gradient(ellipse at center, black 50%, transparent 100%);">
+               <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-46-36-838.jpg?raw=true" 
+                    alt="Welcome" 
+                    class="w-full max-w-2xl mx-auto rounded-3xl shadow-2xl">
+           </div>
+           <h2 data-i18n="wel_title" class="text-4xl md:text-5xl font-bold mb-6 gradient-text">Welcome to our clinic</h2>
+           <p data-i18n="wel_desc" class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
+               Where mastery meets elegance, we offer a unique therapeutic experience combining comfort and stunning results.
+           </p>
+       </div>
+   </section>
+
+   <!-- Services Section -->
+   <section class="py-20 px-4">
+       <div class="max-w-6xl mx-auto">
+           <div class="text-center mb-16">
+               <span data-i18n="srv_sub" class="text-gold-400 text-sm tracking-widest uppercase">Our Premium Services</span>
+               <h2 data-i18n="srv_title" class="text-4xl md:text-5xl font-bold mt-4 gradient-text">Comprehensive care for your smile</h2>
+           </div>
+
+           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+               
+               <!-- Service 1 -->
+               <div class="service-card rounded-3xl p-6 group">
+                   <div class="service-icon mb-4 relative">
+                       <div class="absolute inset-0 bg-gold-400/20 rounded-full blur-xl group-hover:bg-gold-400/40 transition"></div>
+                       <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-41-20-477.jpg?raw=true" alt="Service" class="w-full h-48 object-cover rounded-2xl relative z-10">
+                   </div>
+                   <h3 data-i18n="s1_t" class="text-xl font-bold mb-2 text-gold-400">Comprehensive Dental Exam</h3>
+                   <p data-i18n="s1_d" class="text-gray-400 text-sm leading-relaxed">Accurate diagnosis with the latest digital technologies for early detection of any problems.</p>
+               </div>
+
+               <!-- Service 2 -->
+               <div class="service-card rounded-3xl p-6 group">
+                   <div class="service-icon mb-4 relative">
+                       <div class="absolute inset-0 bg-blue-400/20 rounded-full blur-xl group-hover:bg-blue-400/40 transition"></div>
+                       <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-41-56-935.jpg?raw=true" alt="Service" class="w-full h-48 object-cover rounded-2xl relative z-10">
+                   </div>
+                   <h3 data-i18n="s2_t" class="text-xl font-bold mb-2 text-gold-400">Water Jet Cleaning</h3>
+                   <p data-i18n="s2_d" class="text-gray-400 text-sm leading-relaxed">Advanced technology for deep cleaning without pain or sensitivity.</p>
+               </div>
+
+               <!-- Service 3 -->
+               <div class="service-card rounded-3xl p-6 group">
+                   <div class="service-icon mb-4 relative">
+                       <div class="absolute inset-0 bg-purple-400/20 rounded-full blur-xl group-hover:bg-purple-400/40 transition"></div>
+                       <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-42-55-244.jpg?raw=true" alt="Service" class="w-full h-48 object-cover rounded-2xl relative z-10">
+                   </div>
+                   <h3 data-i18n="s3_t" class="text-xl font-bold mb-2 text-gold-400">Dental Braces</h3>
+                   <p data-i18n="s3_d" class="text-gray-400 text-sm leading-relaxed">Various options suitable for all ages and conditions.</p>
+               </div>
+
+               <!-- Service 4 -->
+               <div class="service-card rounded-3xl p-6 group">
+                   <div class="service-icon mb-4 relative">
+                       <div class="absolute inset-0 bg-emerald-400/20 rounded-full blur-xl group-hover:bg-emerald-400/40 transition"></div>
+                       <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-44-12-548.jpg?raw=true" alt="Service" class="w-full h-48 object-cover rounded-2xl relative z-10">
+                   </div>
+                   <h3 data-i18n="s4_t" class="text-xl font-bold mb-2 text-gold-400">Custom Clear Aligners</h3>
+                   <p data-i18n="s4_d" class="text-gray-400 text-sm leading-relaxed">Custom 3D design for a perfect smile invisibly.</p>
+               </div>
+
+               <!-- Service 5 -->
+               <div class="service-card rounded-3xl p-6 group md:col-span-2 lg:col-span-2">
+                   <div class="flex flex-col md:flex-row gap-6">
+                       <div class="service-icon relative md:w-1/2">
+                           <div class="absolute inset-0 bg-rose-400/20 rounded-full blur-xl group-hover:bg-rose-400/40 transition"></div>
+                           <img src="https://github.com/alaamnst-collab/Dr/blob/main/Picsart_26-03-30_03-45-23-418.jpg?raw=true" alt="Service" class="w-full h-48 md:h-full object-cover rounded-2xl relative z-10">
+                       </div>
+                       <div class="md:w-1/2 flex flex-col justify-center">
+                           <h3 data-i18n="s5_t" class="text-2xl font-bold mb-3 text-gold-400">Personal Consultation Session</h3>
+                           <p data-i18n="s5_d" class="text-gray-400 leading-relaxed mb-4">We listen carefully, understand your aspirations, and design an integrated treatment plan to achieve your best possible smile.</p>
+                           <button onclick="openBookingModal()" data-i18n="s5_btn" class="btn-gold px-6 py-3 rounded-full font-bold text-blue-900 self-start">
+                               Book your session
+                           </button>
+                       </div>
+                   </div>
+               </div>
+
+           </div>
+       </div>
+   </section>
+
+   <!-- CTA Section -->
+   <section class="py-20 px-4 relative overflow-hidden">
+       <div class="absolute inset-0 bg-gradient-to-r from-gold-400/10 to-blue-500/10"></div>
+       <div class="max-w-4xl mx-auto text-center relative z-10">
+           <h2 data-i18n="cta_title" class="text-4xl md:text-6xl font-bold mb-6 gradient-text">Start your journey towards the perfect smile</h2>
+           <p data-i18n="cta_desc" class="text-gray-300 text-lg mb-8">Your first appointment includes a free consultation and comprehensive exam.</p>
+           
+           <div class="flex flex-col sm:flex-row gap-4 justify-center">
+               <button onclick="openBookingModal()" data-i18n="cta_btn" class="btn-gold px-10 py-5 rounded-full font-bold text-blue-900 text-lg shadow-2xl gold-glow">
+                   Book your appointment now
+               </button>
+           </div>
+       </div>
+   </section>
+
+   <!-- Footer -->
+   <footer class="py-12 px-4 border-t border-white/10">
+       <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+           <div class="flex items-center gap-4">
+               <img src="https://raw.githubusercontent.com/alaamnst-collab/Logoo/main/file_00000000fac871f7bc7f55e1b43b2440.png" 
+                    alt="Logo" class="w-12 h-12 object-contain">
+               <div>
+                   <div class="font-bold text-gold-400">Dr. Kessar</div>
+                   <div data-i18n="ft_clinic" class="text-xs text-gray-400">Specialized Dental Clinic</div>
+               </div>
+           </div>
+           
+           <div class="flex gap-6 text-sm text-gray-400">
+               <a href="#" data-i18n="ft_serv" class="hover:text-gold-400 transition">Services</a>
+               <a href="#" data-i18n="ft_about" class="hover:text-gold-400 transition">About Us</a>
+               <a href="#" data-i18n="ft_contact" class="hover:text-gold-400 transition">Contact Us</a>
+           </div>
+           
+           <div data-i18n="ft_copy" class="text-xs text-gray-500">
+               © 2026 All rights reserved
+           </div>
+       </div>
+   </footer>
+
+   <!-- Booking Modal Overlay -->
+   <div id="bookingModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/60 opacity-0 transition-opacity duration-300">
+       <div class="bg-[#0A1628] border border-gold-400/30 rounded-3xl p-6 md:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative transform scale-95 transition-transform duration-300" id="modalContent">
+           
+           <!-- Close Button -->
+           <button onclick="closeBookingModal()" class="absolute top-4 right-4 rtl:left-4 rtl:right-auto text-gray-400 hover:text-white transition">
+               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+           </button>
+
+           <h2 data-i18n="modal_title" class="text-2xl md:text-3xl font-bold mb-6 gradient-text text-center border-b border-white/10 pb-4">Book Your Appointment</h2>
+
+           <!-- Step 1: Date & Time -->
+           <div id="step1" class="space-y-6">
+               <div>
+                   <label data-i18n="modal_date" class="block text-gold-400 mb-2 font-semibold">Select Date</label>
+                   <input type="date" id="bookDate" class="w-full p-3 rounded-xl custom-input" onchange="generateTimeSlots()">
+               </div>
+
+               <div id="timeSlotsContainer" class="hidden">
+                   <label data-i18n="modal_time" class="block text-gold-400 mb-2 font-semibold">Select Time (8 AM - 4 PM)</label>
+                   <div class="grid grid-cols-3 md:grid-cols-4 gap-3" id="timeGrid">
+                       <!-- Time slots injected via JS -->
+                   </div>
+               </div>
+           </div>
+
+           <!-- Step 2: Personal Info (Hidden initially) -->
+           <div id="step2" class="space-y-4 hidden mt-6 pt-6 border-t border-white/10">
+               <h3 data-i18n="modal_info" class="text-xl font-bold text-gold-400 mb-4 text-center">Personal Information</h3>
+               
+               <div>
+                   <label data-i18n="modal_name" class="block text-gray-300 mb-1 text-sm">Full Name</label>
+                   <input type="text" placeholder="John Doe" class="w-full p-3 rounded-xl custom-input">
+               </div>
+               
+               <div>
+                   <label data-i18n="modal_phone" class="block text-gray-300 mb-1 text-sm">Phone Number</label>
+                   <input type="tel" placeholder="+1 234 567 890" class="w-full p-3 rounded-xl custom-input">
+               </div>
+               
+               <div>
+                   <label data-i18n="modal_email" class="block text-gray-300 mb-1 text-sm">Email Address</label>
+                   <input type="email" placeholder="email@example.com" class="w-full p-3 rounded-xl custom-input">
+               </div>
+
+               <button onclick="submitBooking()" data-i18n="modal_submit" class="w-full btn-gold px-6 py-4 rounded-xl font-bold text-blue-900 mt-4 text-lg">
+                   Confirm Booking
+               </button>
+           </div>
+
+       </div>
+   </div>
+
+   <script>
+       // --- Translations Dictionary ---
+       const translations = {
+           en: {
+               nav_book: "Book Appointment", hero_sub: "Specialized Dental Clinic", hero_title: "A smile that suits you",
+               hero_desc: "We combine deep medical expertise with modern technologies to give you a perfect smile combining health and beauty.",
+               hero_btn1: "Free Consultation", hero_btn2: "Our Services", exp_years: "Years Experience",
+               wel_title: "Welcome to our clinic", wel_desc: "Where mastery meets elegance, we offer a unique therapeutic experience combining comfort and stunning results.",
+               srv_sub: "Our Premium Services", srv_title: "Comprehensive care for your smile",
+               s1_t: "Comprehensive Dental Exam", s1_d: "Accurate diagnosis with the latest digital technologies for early detection of any problems.",
+               s2_t: "Water Jet Cleaning", s2_d: "Advanced technology for deep cleaning without pain or sensitivity.",
+               s3_t: "Dental Braces", s3_d: "Various options suitable for all ages and conditions.",
+               s4_t: "Custom Clear Aligners", s4_d: "Custom 3D design for a perfect smile invisibly.",
+               s5_t: "Personal Consultation Session", s5_d: "We listen carefully, understand your aspirations, and design an integrated treatment plan to achieve your best possible smile.",
+               s5_btn: "Book your session", cta_title: "Start your journey towards the perfect smile",
+               cta_desc: "Your first appointment includes a free consultation and comprehensive exam.", cta_btn: "Book your appointment now",
+               ft_clinic: "Specialized Dental Clinic", ft_serv: "Services", ft_about: "About Us", ft_contact: "Contact Us", ft_copy: "© 2026 All rights reserved",
+               modal_title: "Book Your Appointment", modal_date: "Select Date", modal_time: "Select Time", modal_booked: "Booked",
+               modal_info: "Personal Information", modal_name: "Full Name", modal_phone: "Phone Number", modal_email: "Email Address", modal_submit: "Confirm Booking"
+           },
+           ar: {
+               nav_book: "احجز موعدك", hero_sub: "عيادة الأسنان المتخصصة", hero_title: "ابتسامة تليق بك",
+               hero_desc: "نجمع بين الخبرة الطبية العميقة والتقنيات الحديثة لنمنحك ابتسامة مثالية تجمع بين الصحة والجمال.",
+               hero_btn1: "استشارة مجانية", hero_btn2: "خدماتنا", exp_years: "سنوات خبرة",
+               wel_title: "مرحباً بكم في عيادتنا", wel_desc: "حيث يلتقي الإتقان بالرقي، نقدم تجربة علاجية فريدة تجمع بين الراحة والنتائج المبهرة.",
+               srv_sub: "خدماتنا المتميزة", srv_title: "رعاية شاملة لابتسامتك",
+               s1_t: "فحص الأسنان الشامل", s1_d: "تشخيص دقيق بأحدث التقنيات الرقمية للكشف المبكر عن أي مشاكل.",
+               s2_t: "التنظيف بالبخاخ المائي", s2_d: "تقنية متطورة للتنظيف العميق دون ألم أو حساسية.",
+               s3_t: "تركيب تقويم الأسنان", s3_d: "خيارات متنوعة تناسب جميع الأعمار والحالات.",
+               s4_t: "تقويم شفاف خاص بك", s4_d: "تصميم مخصص بتقنية 3D لابتسامة مثالية بشكل غير مرئي.",
+               s5_t: "جلسة محادثة شخصية", s5_d: "نستمع لك بعناية، نفهم تطلعاتك، ونصمم خطة علاجية متكاملة تصل بك لأفضل ابتسامة ممكنة.",
+               s5_btn: "احجز جلستك", cta_title: "ابدأ رحلتك نحو الابتسامة المثالية",
+               cta_desc: "موعدك الأول يتضمن استشارة مجانية وفحص شامل.", cta_btn: "احجز موعدك الآن",
+               ft_clinic: "عيادة الأسنان المتخصصة", ft_serv: "الخدمات", ft_about: "من نحن", ft_contact: "تواصل معنا", ft_copy: "© 2026 جميع الحقوق محفوظة",
+               modal_title: "احجز موعدك", modal_date: "اختر التاريخ", modal_time: "اختر الوقت", modal_booked: "محجوز",
+               modal_info: "المعلومات الشخصية", modal_name: "الاسم الكامل", modal_phone: "رقم الهاتف", modal_email: "البريد الإلكتروني", modal_submit: "تأكيد الحجز"
+           },
+           fr: {
+               nav_book: "Prendre Rendez-vous", hero_sub: "Clinique Dentaire Spécialisée", hero_title: "Un sourire qui vous correspond",
+               hero_desc: "Nous combinons une expertise médicale approfondie avec des technologies modernes pour vous offrir un sourire parfait alliant santé et beauté.",
+               hero_btn1: "Consultation Gratuite", hero_btn2: "Nos Services", exp_years: "Années d'Expérience",
+               wel_title: "Bienvenue dans notre clinique", wel_desc: "Où la maîtrise rencontre l'élégance, nous offrons une expérience thérapeutique unique.",
+               srv_sub: "Nos Services Premium", srv_title: "Soin complet pour votre sourire",
+               s1_t: "Examen Dentaire Complet", s1_d: "Diagnostic précis avec les dernières technologies numériques.",
+               s2_t: "Nettoyage au Jet d'Eau", s2_d: "Technologie avancée pour un nettoyage en profondeur sans douleur.",
+               s3_t: "Appareils Dentaires", s3_d: "Diverses options adaptées à tous les âges.",
+               s4_t: "Gouttières Transparentes", s4_d: "Conception 3D personnalisée pour un sourire parfait.",
+               s5_t: "Séance de Consultation", s5_d: "Nous vous écoutons attentivement pour concevoir un plan de traitement intégré.",
+               s5_btn: "Réservez votre séance", cta_title: "Commencez votre voyage vers le sourire parfait",
+               cta_desc: "Votre premier rendez-vous comprend une consultation gratuite.", cta_btn: "Réservez maintenant",
+               ft_clinic: "Clinique Dentaire Spécialisée", ft_serv: "Services", ft_about: "À Propos", ft_contact: "Contact", ft_copy: "© 2026 Tous droits réservés",
+               modal_title: "Prendre Rendez-vous", modal_date: "Sélectionner la Date", modal_time: "Sélectionner l'Heure", modal_booked: "Réservé",
+               modal_info: "Informations Personnelles", modal_name: "Nom Complet", modal_phone: "Numéro de Téléphone", modal_email: "Adresse Email", modal_submit: "Confirmer la Réservation"
+           },
+           es: {
+               nav_book: "Reservar Cita", hero_sub: "Clínica Dental Especializada", hero_title: "Una sonrisa que te sienta bien",
+               hero_desc: "Combinamos profunda experiencia médica con tecnologías modernas para brindarte una sonrisa perfecta.",
+               hero_btn1: "Consulta Gratuita", hero_btn2: "Nuestros Servicios", exp_years: "Años de Experiencia",
+               wel_title: "Bienvenido a nuestra clínica", wel_desc: "Donde la maestría se encuentra con la elegancia, ofrecemos una experiencia única.",
+               srv_sub: "Nuestros Servicios Premium", srv_title: "Cuidado integral para tu sonrisa",
+               s1_t: "Examen Dental Completo", s1_d: "Diagnóstico preciso con las últimas tecnologías digitales.",
+               s2_t: "Limpieza con Chorro de Agua", s2_d: "Tecnología avanzada para limpieza profunda sin dolor.",
+               s3_t: "Ortodoncia", s3_d: "Varias opciones adecuadas para todas las edades.",
+               s4_t: "Alineadores Transparentes", s4_d: "Diseño 3D personalizado para una sonrisa perfecta invisible.",
+               s5_t: "Sesión de Consulta", s5_d: "Escuchamos atentamente y diseñamos un plan de tratamiento integrado.",
+               s5_btn: "Reserva tu sesión", cta_title: "Comienza tu viaje hacia la sonrisa perfecta",
+               cta_desc: "Tu primera cita incluye una consulta gratuita.", cta_btn: "Reserva tu cita ahora",
+               ft_clinic: "Clínica Dental Especializada", ft_serv: "Servicios", ft_about: "Sobre Nosotros", ft_contact: "Contacto", ft_copy: "© 2026 Todos los derechos reservados",
+               modal_title: "Reservar Cita", modal_date: "Seleccionar Fecha", modal_time: "Seleccionar Hora", modal_booked: "Reservado",
+               modal_info: "Información Personal", modal_name: "Nombre Completo", modal_phone: "Número de Teléfono", modal_email: "Correo Electrónico", modal_submit: "Confirmar Reserva"
+           },
+           de: {
+               nav_book: "Termin Buchen", hero_sub: "Spezialisierte Zahnklinik", hero_title: "Ein Lächeln, das zu Ihnen passt",
+               hero_desc: "Wir kombinieren medizinisches Fachwissen mit modernen Technologien für ein perfektes Lächeln.",
+               hero_btn1: "Kostenlose Beratung", hero_btn2: "Unsere Dienstleistungen", exp_years: "Jahre Erfahrung",
+               wel_title: "Willkommen in unserer Klinik", wel_desc: "Wo Meisterschaft auf Eleganz trifft, bieten wir ein einzigartiges Erlebnis.",
+               srv_sub: "Unsere Premium-Dienste", srv_title: "Umfassende Pflege für Ihr Lächeln",
+               s1_t: "Umfassende Zahnuntersuchung", s1_d: "Genaue Diagnose mit modernsten digitalen Technologien.",
+               s2_t: "Wasserstrahlreinigung", s2_d: "Fortschrittliche Technologie für tiefe Reinigung ohne Schmerzen.",
+               s3_t: "Zahnspangen", s3_d: "Verschiedene Optionen für alle Altersgruppen.",
+               s4_t: "Transparente Aligner", s4_d: "Individuelles 3D-Design für ein unsichtbar perfektes Lächeln.",
+               s5_t: "Persönliche Beratung", s5_d: "Wir hören genau zu und entwerfen einen integrierten Behandlungsplan.",
+               s5_btn: "Sitzung buchen", cta_title: "Beginnen Sie Ihre Reise zum perfekten Lächeln",
+               cta_desc: "Ihr erster Termin beinhaltet eine kostenlose Beratung.", cta_btn: "Jetzt Termin buchen",
+               ft_clinic: "Spezialisierte Zahnklinik", ft_serv: "Dienstleistungen", ft_about: "Über uns", ft_contact: "Kontakt", ft_copy: "© 2026 Alle Rechte vorbehalten",
+               modal_title: "Termin Buchen", modal_date: "Datum auswählen", modal_time: "Uhrzeit auswählen", modal_booked: "Ausgebucht",
+               modal_info: "Persönliche Daten", modal_name: "Vollständiger Name", modal_phone: "Telefonnummer", modal_email: "E-Mail-Adresse", modal_submit: "Buchung Bestätigen"
+           },
+           tr: {
+               nav_book: "Randevu Al", hero_sub: "Özel Diş Kliniği", hero_title: "Size yakışan bir gülümseme",
+               hero_desc: "Sağlık ve güzelliği birleştiren mükemmel bir gülümseme için tıbbi uzmanlığı modern teknolojilerle birleştiriyoruz.",
+               hero_btn1: "Ücretsiz Danışmanlık", hero_btn2: "Hizmetlerimiz", exp_years: "Yıllık Deneyim",
+               wel_title: "Kliniğimize hoş geldiniz", wel_desc: "Ustalığın zarafetle buluştuğu yerde benzersiz bir deneyim sunuyoruz.",
+               srv_sub: "Premium Hizmetlerimiz", srv_title: "Gülüşünüz için kapsamlı bakım",
+               s1_t: "Kapsamlı Diş Muayenesi", s1_d: "Sorunların erken tespiti için en son dijital teknolojilerle teşhis.",
+               s2_t: "Su Jeti ile Temizleme", s2_d: "Ağrı veya hassasiyet olmadan derin temizlik için gelişmiş teknoloji.",
+               s3_t: "Diş Teli", s3_d: "Her yaşa uygun çeşitli seçenekler.",
+               s4_t: "Şeffaf Plak", s4_d: "Görünmez mükemmel bir gülümseme için özel 3D tasarım.",
+               s5_t: "Kişisel Danışmanlık", s5_d: "Sizi dikkatle dinliyor ve entegre bir tedavi planı tasarlıyoruz.",
+               s5_btn: "Seansınızı ayırtın", cta_title: "Mükemmel gülümsemeye yolculuğunuza başlayın",
+               cta_desc: "İlk randevunuz ücretsiz danışmanlık içerir.", cta_btn: "Şimdi randevu alın",
+               ft_clinic: "Özel Diş Kliniği", ft_serv: "Hizmetler", ft_about: "Hakkımızda", ft_contact: "İletişim", ft_copy: "© 2026 Tüm hakları saklıdır",
+               modal_title: "Randevu Al", modal_date: "Tarih Seç", modal_time: "Saat Seç", modal_booked: "Dolu",
+               modal_info: "Kişisel Bilgiler", modal_name: "Ad Soyad", modal_phone: "Telefon Numarası", modal_email: "E-posta", modal_submit: "Randevuyu Onayla"
+           },
+           pt: {
+               nav_book: "Marcar Consulta", hero_sub: "Clínica Dentária Especializada", hero_title: "Um sorriso que combina com você",
+               hero_desc: "Combinamos profunda experiência médica com tecnologias modernas para um sorriso perfeito.",
+               hero_btn1: "Consulta Gratuita", hero_btn2: "Nossos Serviços", exp_years: "Anos de Experiência",
+               wel_title: "Bem-vindo à nossa clínica", wel_desc: "Onde a maestria encontra a elegância, oferecemos uma experiência única.",
+               srv_sub: "Serviços Premium", srv_title: "Cuidado integral para o seu sorriso",
+               s1_t: "Exame Dentário Completo", s1_d: "Diagnóstico preciso com as mais recentes tecnologias.",
+               s2_t: "Limpeza com Jato de Água", s2_d: "Tecnologia avançada para limpeza profunda sem dor.",
+               s3_t: "Aparelhos Dentários", s3_d: "Várias opções adequadas para todas as idades.",
+               s4_t: "Alinhadores Transparentes", s4_d: "Design 3D personalizado para um sorriso perfeito de forma invisível.",
+               s5_t: "Sessão de Consulta", s5_d: "Ouvimos atentamente e projetamos um plano de tratamento integrado.",
+               s5_btn: "Marque sua sessão", cta_title: "Comece sua jornada para o sorriso perfeito",
+               cta_desc: "Sua primeira consulta inclui uma avaliação gratuita.", cta_btn: "Marque agora",
+               ft_clinic: "Clínica Dentária Especializada", ft_serv: "Serviços", ft_about: "Sobre Nós", ft_contact: "Contato", ft_copy: "© 2026 Todos os direitos reservados",
+               modal_title: "Marcar Consulta", modal_date: "Selecionar Data", modal_time: "Selecionar Hora", modal_booked: "Reservado",
+               modal_info: "Informações Pessoais", modal_name: "Nome Completo", modal_phone: "Número de Telefone", modal_email: "Email", modal_submit: "Confirmar Reserva"
+           },
+           it: {
+               nav_book: "Prenota Appuntamento", hero_sub: "Clinica Dentale Specializzata", hero_title: "Un sorriso adatto a te",
+               hero_desc: "Uniamo profonda competenza medica a tecnologie moderne per offrirti un sorriso perfetto.",
+               hero_btn1: "Consulenza Gratuita", hero_btn2: "I Nostri Servizi", exp_years: "Anni di Esperienza",
+               wel_title: "Benvenuti nella nostra clinica", wel_desc: "Dove la maestria incontra l'eleganza, offriamo un'esperienza terapeutica unica.",
+               srv_sub: "Servizi Premium", srv_title: "Cura completa per il tuo sorriso",
+               s1_t: "Esame Dentale Completo", s1_d: "Diagnosi accurata con le ultime tecnologie digitali.",
+               s2_t: "Pulizia a Getto d'Acqua", s2_d: "Tecnologia avanzata per una pulizia profonda senza dolore.",
+               s3_t: "Apparecchi Ortodontici", s3_d: "Varie opzioni adatte a tutte le età.",
+               s4_t: "Allineatori Trasparenti", s4_d: "Design 3D personalizzato per un sorriso perfetto invisibile.",
+               s5_t: "Sessione di Consulenza", s5_d: "Ascoltiamo attentamente e progettiamo un piano di trattamento integrato.",
+               s5_btn: "Prenota la tua sessione", cta_title: "Inizia il tuo viaggio verso il sorriso perfetto",
+               cta_desc: "Il tuo primo appuntamento include una consulenza gratuita.", cta_btn: "Prenota ora",
+               ft_clinic: "Clinica Dentale Specializzata", ft_serv: "Servizi", ft_about: "Chi Siamo", ft_contact: "Contatti", ft_copy: "© 2026 Tutti i diritti riservati",
+               modal_title: "Prenota Appuntamento", modal_date: "Seleziona Data", modal_time: "Seleziona Ora", modal_booked: "Prenotato",
+               modal_info: "Informazioni Personali", modal_name: "Nome Completo", modal_phone: "Numero di Telefono", modal_email: "Indirizzo Email", modal_submit: "Conferma Prenotazione"
+           }
+       };
+
+       // Language Switcher Logic
+       const langSelect = document.getElementById('langSelect');
+       
+       langSelect.addEventListener('change', (e) => {
+           const lang = e.target.value;
+           changeLanguage(lang);
+       });
+
+       function changeLanguage(lang) {
+           document.documentElement.lang = lang;
+           if(lang === 'ar') {
+               document.documentElement.dir = 'rtl';
+               document.getElementById('heroTextContainer').classList.remove('md:text-start');
+               document.getElementById('heroTextContainer').classList.add('md:text-right');
+           } else {
+               document.documentElement.dir = 'ltr';
+               document.getElementById('heroTextContainer').classList.remove('md:text-right');
+               document.getElementById('heroTextContainer').classList.add('md:text-start');
+           }
+
+           const elements = document.querySelectorAll('[data-i18n]');
+           elements.forEach(el => {
+               const key = el.getAttribute('data-i18n');
+               if(translations[lang] && translations[lang][key]) {
+                   el.innerText = translations[lang][key];
+               }
+           });
+
+           // Regenerate time slots text if modal is open
+           if(document.getElementById('timeSlotsContainer').classList.contains('hidden') === false) {
+               generateTimeSlots(true); 
+           }
+       }
+
+       // --- Background Particles ---
+       const particlesContainer = document.getElementById('particles');
+       for (let i = 0; i < 50; i++) {
+           const particle = document.createElement('div');
+           particle.className = 'particle';
+           particle.style.left = Math.random() * 100 + '%';
+           particle.style.animationDelay = Math.random() * 15 + 's';
+           particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+           particlesContainer.appendChild(particle);
+       }
+
+       // --- Scroll & Animations ---
+       window.addEventListener('scroll', () => {
+           const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+           document.getElementById('scrollProgress').style.height = scrolled + '%';
+       });
+
+       const observer = new IntersectionObserver((entries) => {
+           entries.forEach(entry => {
+               if (entry.isIntersecting) {
+                   entry.target.style.animationPlayState = 'running';
+               }
+           });
+       });
+
+       document.querySelectorAll('.service-card').forEach((el, i) => {
+           el.style.opacity = '0';
+           el.style.transform = 'translateY(30px)';
+           el.style.transition = `all 0.6s ease ${i * 0.1}s`;
+           observer.observe(el);
+       });
+
+       window.addEventListener('scroll', () => {
+           document.querySelectorAll('.service-card').forEach(el => {
+               const rect = el.getBoundingClientRect();
+               if (rect.top < window.innerHeight * 0.8) {
+                   el.style.opacity = '1';
+                   el.style.transform = 'translateY(0)';
+               }
+           });
+       });
+
+       // --- Set Min Date for Input ---
+       const dateInput = document.getElementById('bookDate');
+       const today = new Date().toISOString().split('T')[0];
+       dateInput.min = today;
+
+       // --- Booking Modal Logic ---
+       const modal = document.getElementById('bookingModal');
+       const modalContent = document.getElementById('modalContent');
+       
+       function openBookingModal() {
+           modal.classList.remove('hidden');
+           // trigger reflow
+           void modal.offsetWidth;
+           modal.classList.remove('opacity-0');
+           modalContent.classList.remove('scale-95');
+       }
+
+       function closeBookingModal() {
+           modal.classList.add('opacity-0');
+           modalContent.classList.add('scale-95');
+           setTimeout(() => {
+               modal.classList.add('hidden');
+               // reset modal state
+               document.getElementById('bookDate').value = '';
+               document.getElementById('timeSlotsContainer').classList.add('hidden');
+               document.getElementById('step2').classList.add('hidden');
+           }, 300);
+       }
+
+       let selectedTimeBtn = null;
+
+       function generateTimeSlots(keepState = false) {
+           const date = document.getElementById('bookDate').value;
+           const container = document.getElementById('timeSlotsContainer');
+           const grid = document.getElementById('timeGrid');
+           const step2 = document.getElementById('step2');
+           
+           if(!date) {
+               container.classList.add('hidden');
+               step2.classList.add('hidden');
+               return;
+           }
+           
+           container.classList.remove('hidden');
+           
+           if(!keepState) {
+               grid.innerHTML = '';
+               step2.classList.add('hidden');
+               selectedTimeBtn = null;
+
+               const times =[
+                   "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM", 
+                   "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM"
+               ];
+
+               const currentLang = document.documentElement.lang;
+               const bookedText = translations[currentLang]['modal_booked'];
+
+               times.forEach((time, index) => {
+                   const btn = document.createElement('button');
+                   // Randomly set some slots as booked based on the date length to make it pseudo-random but consistent per date
+                   const isBooked = (date.charCodeAt(date.length-1) + index) % 4 === 0; 
+                   
+                   btn.className = `time-slot p-3 text-sm font-semibold rounded-xl border border-gold-400/50`;
+                   
+                   if(isBooked) {
+                       btn.disabled = true;
+                       btn.innerText = `${time} - ${bookedText}`;
+                       btn.setAttribute('data-time', time);
+                       btn.setAttribute('data-booked', 'true');
+                   } else {
+                       btn.innerText = time;
+                       btn.setAttribute('data-time', time);
+                       btn.onclick = () => selectTime(btn);
+                   }
+                   grid.appendChild(btn);
+               });
+           } else {
+               // Update texts for translations without recreating
+               const currentLang = document.documentElement.lang;
+               const bookedText = translations[currentLang]['modal_booked'];
+               Array.from(grid.children).forEach(btn => {
+                   if(btn.disabled) {
+                       const t = btn.getAttribute('data-time');
+                       btn.innerText = `${t} - ${bookedText}`;
+                   }
+               });
+           }
+       }
+
+       function selectTime(btn) {
+           if(selectedTimeBtn) {
+               selectedTimeBtn.classList.remove('selected', 'bg-gold-400', 'text-[#0A1628]');
+           }
+           selectedTimeBtn = btn;
+           btn.classList.add('selected', 'bg-gold-400', 'text-[#0A1628]');
+           
+           // Show personal info form
+           document.getElementById('step2').classList.remove('hidden');
+           document.getElementById('step2').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+       }
+
+       function submitBooking() {
+           alert(translations[document.documentElement.lang]['modal_submit'] + " ✅");
+           closeBookingModal();
+       }
+   </script>
+
+</body>
+</html>
